@@ -33,7 +33,7 @@ jobs:
           cp target/release/openpgp-sign-kms dist/test/
       - name: Authenticate with Google OIDC
         id: credentials
-        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
         with:
           workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
           service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
@@ -48,7 +48,7 @@ jobs:
         run: python3 scripts/gcp-smoke.py "$PWD/dist/test/openpgp-sign-kms"
       - name: Refresh cleanup credentials
         if: "${{ always() && steps.credentials.outcome == 'success' && steps.keys.outcome != 'skipped' }}"
-        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
         with:
           workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
           service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
